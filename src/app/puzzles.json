@@ -1,0 +1,937 @@
+[
+  {
+    "sourceUrl": "https://2022.galacticpuzzlehunt.com/puzzles",
+    "puzzles": [
+      {
+        "title": "Extreme Anagrams",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/extreme-anagrams",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/extreme-anagrams"
+      },
+      {
+        "title": "Naval Conflict",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/naval-conflict",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/naval-conflict"
+      },
+      {
+        "title": "What's the Difference?",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/whats-the-difference",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/whats-the-difference"
+      },
+      {
+        "title": "Nobody Knows What Your Perfect Puzzle Is, But You Will After Answering These Nine Questions",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/your-puzzle",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/your-puzzle"
+      },
+      {
+        "title": "Eclairs and More @ Ovsljs* Opsvut",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/eclairs-and-more",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/eclairs-and-more"
+      },
+      {
+        "title": "Shared Samples",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/shared-samples",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/shared-samples"
+      },
+      {
+        "title": "Wordless",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/wordless",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/wordless"
+      },
+      {
+        "title": "meta The Line",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/the-line",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/the-line"
+      },
+      {
+        "title": "horse_ebooks",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/horse_ebooks",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/horse_ebooks"
+      },
+      {
+        "title": "Make Your Own Puzzle Hunt",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/make-your-own-puzzle-hunt",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/make-your-own-puzzle-hunt"
+      },
+      {
+        "title": "Bullet Curtain",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/bullet-curtain",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/bullet-curtain"
+      },
+      {
+        "title": "Duality",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/duality",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/duality"
+      },
+      {
+        "title": "Changes",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/changes",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/changes"
+      },
+      {
+        "title": "The Earth Guide",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/the-earth-guide",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/the-earth-guide"
+      },
+      {
+        "title": "Three",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/three",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/three"
+      },
+      {
+        "title": "Cryptology",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/cryptology",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/cryptology"
+      },
+      {
+        "title": "Young Artists",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/young-artists",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/young-artists"
+      },
+      {
+        "title": "Mythic Arms",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/mythic-arms",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/mythic-arms"
+      },
+      {
+        "title": "A Practical Guide to Choosing a Team Name",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/practical-guide",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/practical-guide"
+      },
+      {
+        "title": "All Things Big and Small",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/all-things-big-and-small",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/all-things-big-and-small"
+      },
+      {
+        "title": "meta Forward",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/forward",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/forward"
+      },
+      {
+        "title": "Everything Everywhere All at Once",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/everything-everywhere-all-at-once",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/everything-everywhere-all-at-once"
+      },
+      {
+        "title": "✝️🔤🧩",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/abc",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/abc"
+      },
+      {
+        "title": "Pocket Guide to Travel",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/pocket-guide-to-travel",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/pocket-guide-to-travel"
+      },
+      {
+        "title": "Oversimplified",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/oversimplified",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/oversimplified"
+      },
+      {
+        "title": "The Dining Philosophers",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/the-dining-philosophers",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/the-dining-philosophers"
+      },
+      {
+        "title": "Somewhere",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/somewhere",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/somewhere"
+      },
+      {
+        "title": "Reap What You Sow",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/reap-what-you-sow",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/reap-what-you-sow"
+      },
+      {
+        "title": "Galactic History Exam",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/galactic-history-exam",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/galactic-history-exam"
+      },
+      {
+        "title": "A Winding Walk",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/a-winding-walk",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/a-winding-walk"
+      },
+      {
+        "title": "Maze",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/maze",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/maze"
+      },
+      {
+        "title": "meta Hibernating and Flying South",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/hibernating-and-flying-south",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/hibernating-and-flying-south"
+      },
+      {
+        "title": "Babysit the Supercomputer",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/babysit-the-supercomputer",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/babysit-the-supercomputer"
+      },
+      {
+        "title": "Speedy Crosswording",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/speedy-crosswording",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/speedy-crosswording"
+      },
+      {
+        "title": "Combat Roller",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/combat-roller",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/combat-roller"
+      },
+      {
+        "title": "Broken Jukebox",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/broken-jukebox",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/broken-jukebox"
+      },
+      {
+        "title": "At the Park",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/at-the-park",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/at-the-park"
+      },
+      {
+        "title": "Just Wait an Hour",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/just-wait-an-hour",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/just-wait-an-hour"
+      },
+      {
+        "title": "Me, the Worm",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/me-the-worm",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/me-the-worm"
+      },
+      {
+        "title": "Piano Typer",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/piano-typer",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/piano-typer"
+      },
+      {
+        "title": "meta World's End Concert",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/worlds-end-concert",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/worlds-end-concert"
+      },
+      {
+        "title": "meta The Cube",
+        "url": "https://2022.galacticpuzzlehunt.com/puzzle/the-cube",
+        "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/the-cube"
+      }
+    ]
+  },
+  {
+    "sourceUrl": "https://2022.huntinality.com/puzzles",
+    "puzzles": [
+      {
+        "title": "Accept Cookies",
+        "url": "https://2022.huntinality.com/puzzles/accept_cookies",
+        "solutionUrl": "https://2022.huntinality.com/solutions/accept_cookies"
+      },
+      {
+        "title": "Bugcat",
+        "url": "https://2022.huntinality.com/puzzles/bugcat",
+        "solutionUrl": "https://2022.huntinality.com/solutions/bugcat"
+      },
+      {
+        "title": "I Replicate",
+        "url": "https://2022.huntinality.com/puzzles/i_replicate",
+        "solutionUrl": "https://2022.huntinality.com/solutions/i_replicate"
+      },
+      {
+        "title": "Live: On-Line",
+        "url": "https://2022.huntinality.com/puzzles/live_on_line",
+        "solutionUrl": "https://2022.huntinality.com/solutions/live_on_line"
+      },
+      {
+        "title": "Authentic Idiocy",
+        "url": "https://2022.huntinality.com/puzzles/authentic_idiocy",
+        "solutionUrl": "https://2022.huntinality.com/solutions/authentic_idiocy"
+      },
+      {
+        "title": "Huntinality 2.0.0.0.0.0.0",
+        "url": "https://2022.huntinality.com/puzzles/huntinality_2_0_0_0_0_0_0",
+        "solutionUrl": "https://2022.huntinality.com/solutions/huntinality_2_0_0_0_0_0_0"
+      },
+      {
+        "title": "Q&A with Eleqsa",
+        "url": "https://2022.huntinality.com/puzzles/q_and_a_with_eleqsa",
+        "solutionUrl": "https://2022.huntinality.com/solutions/q_and_a_with_eleqsa"
+      },
+      {
+        "title": "Blockchain",
+        "url": "https://2022.huntinality.com/puzzles/blockchain",
+        "solutionUrl": "https://2022.huntinality.com/solutions/blockchain"
+      },
+      {
+        "title": "Me, Myself, & I",
+        "url": "https://2022.huntinality.com/puzzles/me_myself_and_i",
+        "solutionUrl": "https://2022.huntinality.com/solutions/me_myself_and_i"
+      },
+      {
+        "title": "META: Our Vision",
+        "url": "https://2022.huntinality.com/puzzles/our_vision",
+        "solutionUrl": "https://2022.huntinality.com/solutions/our_vision"
+      },
+      {
+        "title": "Wordlele",
+        "url": "https://2022.huntinality.com/puzzles/wordlele",
+        "solutionUrl": "https://2022.huntinality.com/solutions/wordlele"
+      },
+      {
+        "title": "Worst Crossword Ever",
+        "url": "https://2022.huntinality.com/puzzles/worst_crossword_ever",
+        "solutionUrl": "https://2022.huntinality.com/solutions/worst_crossword_ever"
+      },
+      {
+        "title": "Oceans Apart",
+        "url": "https://2022.huntinality.com/puzzles/oceans_apart",
+        "solutionUrl": "https://2022.huntinality.com/solutions/oceans_apart"
+      },
+      {
+        "title": "Binary Choice",
+        "url": "https://2022.huntinality.com/puzzles/binary_choice",
+        "solutionUrl": "https://2022.huntinality.com/solutions/binary_choice"
+      },
+      {
+        "title": "The Believable Untruth",
+        "url": "https://2022.huntinality.com/puzzles/the_believable_untruth",
+        "solutionUrl": "https://2022.huntinality.com/solutions/the_believable_untruth"
+      },
+      {
+        "title": "Colorful Boxes",
+        "url": "https://2022.huntinality.com/puzzles/colorful_boxes",
+        "solutionUrl": "https://2022.huntinality.com/solutions/colorful_boxes"
+      },
+      {
+        "title": "Differences",
+        "url": "https://2022.huntinality.com/puzzles/differences",
+        "solutionUrl": "https://2022.huntinality.com/solutions/differences"
+      },
+      {
+        "title": "META: Beyond Good and Evil",
+        "url": "https://2022.huntinality.com/puzzles/beyond_good_and_evil",
+        "solutionUrl": "https://2022.huntinality.com/solutions/beyond_good_and_evil"
+      },
+      {
+        "title": "Chaos in Neopia",
+        "url": "https://2022.huntinality.com/puzzles/chaos_in_neopia",
+        "solutionUrl": "https://2022.huntinality.com/solutions/chaos_in_neopia"
+      },
+      {
+        "title": "Magic Ear",
+        "url": "https://2022.huntinality.com/puzzles/magic_ear",
+        "solutionUrl": "https://2022.huntinality.com/solutions/magic_ear"
+      },
+      {
+        "title": "Morose Codes",
+        "url": "https://2022.huntinality.com/puzzles/morose_codes",
+        "solutionUrl": "https://2022.huntinality.com/solutions/morose_codes"
+      },
+      {
+        "title": "Map Quests",
+        "url": "https://2022.huntinality.com/puzzles/map_quests",
+        "solutionUrl": "https://2022.huntinality.com/solutions/map_quests"
+      },
+      {
+        "title": "Ask A Ninja",
+        "url": "https://2022.huntinality.com/puzzles/ask_a_ninja",
+        "solutionUrl": "https://2022.huntinality.com/solutions/ask_a_ninja"
+      },
+      {
+        "title": "All Natural",
+        "url": "https://2022.huntinality.com/puzzles/all_natural",
+        "solutionUrl": "https://2022.huntinality.com/solutions/all_natural"
+      },
+      {
+        "title": "Refreshment Counter",
+        "url": "https://2022.huntinality.com/puzzles/refreshment_counter",
+        "solutionUrl": "https://2022.huntinality.com/solutions/refreshment_counter"
+      },
+      {
+        "title": "META: Welcome to My Domain",
+        "url": "https://2022.huntinality.com/puzzles/welcome_to_my_domain",
+        "solutionUrl": "https://2022.huntinality.com/solutions/welcome_to_my_domain"
+      },
+      {
+        "title": "Escape!",
+        "url": "https://2022.huntinality.com/puzzles/escape",
+        "solutionUrl": "https://2022.huntinality.com/solutions/escape"
+      },
+      {
+        "title": "Tracking Numbers",
+        "url": "https://2022.huntinality.com/puzzles/tracking_numbers",
+        "solutionUrl": "https://2022.huntinality.com/solutions/tracking_numbers"
+      },
+      {
+        "title": "\"True\" Friends",
+        "url": "https://2022.huntinality.com/puzzles/true_friends",
+        "solutionUrl": "https://2022.huntinality.com/solutions/true_friends"
+      },
+      {
+        "title": "Cryptic Images",
+        "url": "https://2022.huntinality.com/puzzles/cryptic_images",
+        "solutionUrl": "https://2022.huntinality.com/solutions/cryptic_images"
+      },
+      {
+        "title": "Triangular Moves",
+        "url": "https://2022.huntinality.com/puzzles/triangular_moves",
+        "solutionUrl": "https://2022.huntinality.com/solutions/triangular_moves"
+      },
+      {
+        "title": "Make Your Own Puzzlehunt",
+        "url": "https://2022.huntinality.com/puzzles/make_your_own_puzzlehunt",
+        "solutionUrl": "https://2022.huntinality.com/solutions/make_your_own_puzzlehunt"
+      },
+      {
+        "title": "Random Anagramming",
+        "url": "https://2022.huntinality.com/puzzles/random_anagramming",
+        "solutionUrl": "https://2022.huntinality.com/solutions/random_anagramming"
+      },
+      {
+        "title": "META: Fan o' Planes",
+        "url": "https://2022.huntinality.com/puzzles/fan_o_planes",
+        "solutionUrl": "https://2022.huntinality.com/solutions/fan_o_planes"
+      },
+      {
+        "title": "META: Impossible Meta Meta",
+        "url": "https://2022.huntinality.com/puzzles/impossible_meta_meta",
+        "solutionUrl": "https://2022.huntinality.com/solutions/impossible_meta_meta"
+      },
+      {
+        "title": "Scarlet's Password",
+        "url": "https://2022.huntinality.com/puzzles/scarlets_password",
+        "solutionUrl": "https://2022.huntinality.com/solutions/scarlets_password"
+      },
+      {
+        "title": "Brick's Password",
+        "url": "https://2022.huntinality.com/puzzles/bricks_password",
+        "solutionUrl": "https://2022.huntinality.com/solutions/bricks_password"
+      },
+      {
+        "title": "Ruby's Password",
+        "url": "https://2022.huntinality.com/puzzles/rubys_password",
+        "solutionUrl": "https://2022.huntinality.com/solutions/rubys_password"
+      },
+      {
+        "title": "META: Dude, Where's My Answer Checker?",
+        "url": "https://2022.huntinality.com/puzzles/dude_wheres_my_answer_checker",
+        "solutionUrl": "https://2022.huntinality.com/solutions/dude_wheres_my_answer_checker"
+      }
+    ]
+  },
+  {
+    "sourceUrl": "https://epilogue.mitmh2024.com/puzzles",
+    "puzzles": [
+      {
+        "title": "Exotic Fen",
+        "url": "https://epilogue.mitmh2024.com/puzzle/exotic-fen",
+        "solutionUrl": "https://epilogue.mitmh2024.com/solution/exotic-fen"
+      },
+      {
+        "title": "A Safe Car",
+        "url": "https://epilogue.mitmh2024.com/puzzle/a-safe-car",
+        "solutionUrl": "https://epilogue.mitmh2024.com/solution/a-safe-car"
+      },
+      {
+        "title": "Transfers",
+        "url": "https://epilogue.mitmh2024.com/puzzle/transfers",
+        "solutionUrl": "https://epilogue.mitmh2024.com/solution/transfers"
+      },
+      {
+        "title": "I Feel Ucky",
+        "url": "https://epilogue.mitmh2024.com/puzzle/i-feel-ucky",
+        "solutionUrl": "https://epilogue.mitmh2024.com/solution/i-feel-ucky"
+      },
+      {
+        "title": "Failsafe",
+        "url": "https://epilogue.mitmh2024.com/puzzle/failsafe",
+        "solutionUrl": "https://epilogue.mitmh2024.com/solution/failsafe"
+      },
+      {
+        "title": "Reference Age",
+        "url": "https://epilogue.mitmh2024.com/puzzle/reference-age",
+        "solutionUrl": "https://epilogue.mitmh2024.com/solution/reference-age"
+      },
+      {
+        "title": "Toys' Cafe",
+        "url": "https://epilogue.mitmh2024.com/puzzle/toys-cafe",
+        "solutionUrl": "https://epilogue.mitmh2024.com/solution/toys-cafe"
+      },
+      {
+        "title": "Box Offer",
+        "url": "https://epilogue.mitmh2024.com/puzzle/box-offer",
+        "solutionUrl": "https://epilogue.mitmh2024.com/solution/box-offer"
+      },
+      {
+        "title": "Movie Effects",
+        "url": "https://epilogue.mitmh2024.com/puzzle/movie-effects",
+        "solutionUrl": "https://epilogue.mitmh2024.com/solution/movie-effects"
+      },
+      {
+        "title": "A Few Tips",
+        "url": "https://epilogue.mitmh2024.com/puzzle/a-few-tips",
+        "solutionUrl": "https://epilogue.mitmh2024.com/solution/a-few-tips"
+      },
+      {
+        "title": "Ohh, My Fee!",
+        "url": "https://epilogue.mitmh2024.com/puzzle/ohh-my-fee",
+        "solutionUrl": "https://epilogue.mitmh2024.com/solution/ohh-my-fee"
+      },
+      {
+        "title": "Fetched",
+        "url": "https://epilogue.mitmh2024.com/puzzle/fetched",
+        "solutionUrl": "https://epilogue.mitmh2024.com/solution/fetched"
+      },
+      {
+        "title": "meta Hephaestus",
+        "url": "https://epilogue.mitmh2024.com/puzzle/hephaestus",
+        "solutionUrl": "https://epilogue.mitmh2024.com/solution/hephaestus"
+      },
+      {
+        "title": "Ripple Effect",
+        "url": "https://epilogue.mitmh2024.com/puzzle/ripple-effect",
+        "solutionUrl": "https://epilogue.mitmh2024.com/solution/ripple-effect"
+      },
+      {
+        "title": "Mark of the Demon",
+        "url": "https://epilogue.mitmh2024.com/puzzle/mark-of-the-demon",
+        "solutionUrl": "https://epilogue.mitmh2024.com/solution/mark-of-the-demon"
+      },
+      {
+        "title": "Melody Medley",
+        "url": "https://epilogue.mitmh2024.com/puzzle/melody-medley",
+        "solutionUrl": "https://epilogue.mitmh2024.com/solution/melody-medley"
+      }
+    ]
+  },
+  {
+    "sourceUrl": "https://2020.galacticpuzzlehunt.com/puzzles",
+    "puzzles": [
+      {
+        "title": "Breakfast Time!",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/breakfast-time.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/breakfast-time"
+      },
+      {
+        "title": "#UnscienceAnAnimal",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/unscience-an-animal.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/unscience-an-animal"
+      },
+      {
+        "title": "Inaccessible",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/inaccessible.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/inaccessible"
+      },
+      {
+        "title": "Where To Next?",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/where-to-next.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/where-to-next"
+      },
+      {
+        "title": "The Meta Meta Meta ... Puzzle",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/the-meta-meta-meta-puzzle.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/the-meta-meta-meta-puzzle"
+      },
+      {
+        "title": "✅",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/check.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/check"
+      },
+      {
+        "title": "Seal of Quality",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/seal-of-quality.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/seal-of-quality"
+      },
+      {
+        "title": "Watch Out!",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/watch-out.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/watch-out"
+      },
+      {
+        "title": "Eye Chart",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/eye-chart.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/eye-chart"
+      },
+      {
+        "title": "Four Sights",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/four-sights.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/four-sights"
+      },
+      {
+        "title": "Telescope",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/telescope.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/telescope"
+      },
+      {
+        "title": "8 Brand Scratched 3 Drug 7 5 2 4 Oaf Basketballer Poet 1 9 Currency 6 11 10",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/night-vision-goggles.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/night-vision-goggles"
+      },
+      {
+        "title": "Dropcrypt",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/dropcrypt.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/dropcrypt"
+      },
+      {
+        "title": "Entropy",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/entropy.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/entropy"
+      },
+      {
+        "title": "Not to Scale",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/not-to-scale.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/not-to-scale"
+      },
+      {
+        "title": "Word Salad",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/word-salad.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/word-salad"
+      },
+      {
+        "title": "Action Adventure",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/action-adventure.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/action-adventure"
+      },
+      {
+        "title": "Make Your Own Math Quiz",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/make-your-own-math-quiz.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/make-your-own-math-quiz"
+      },
+      {
+        "title": "Virtual Family",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/virtual-family.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/virtual-family"
+      },
+      {
+        "title": "Mr. Worldwide",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/mr-worldwide.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/mr-worldwide"
+      },
+      {
+        "title": "Letter Boxing",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/letter-boxing.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/letter-boxing"
+      },
+      {
+        "title": "The First Annual Blaseball Puzzle",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/the-first-annual-blaseball-puzzle.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/the-first-annual-blaseball-puzzle"
+      },
+      {
+        "title": "Divide and Conquer",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/divide-and-conquer.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/divide-and-conquer"
+      },
+      {
+        "title": "The Seasons Change",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/the-seasons-change.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/the-seasons-change"
+      },
+      {
+        "title": "Thrifty​/​Thrifty",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/thrifty-thrifty.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/thrifty-thrifty"
+      },
+      {
+        "title": "Board Games with Shrek",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/board-games-with-shrek.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/board-games-with-shrek"
+      },
+      {
+        "title": "Crosswerd",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/crosswerd.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/crosswerd"
+      },
+      {
+        "title": "Mixed Message",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/mixed-message.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/mixed-message"
+      },
+      {
+        "title": "Periscope",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/periscope.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/periscope"
+      },
+      {
+        "title": "Charts",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/charts.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/charts"
+      },
+      {
+        "title": "Count the Solutions to This Nurikabe",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/count-the-solutions-to-this-nurikabe.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/count-the-solutions-to-this-nurikabe"
+      },
+      {
+        "title": "False Flags",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/false-flags.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/false-flags"
+      },
+      {
+        "title": "Links Interconnect",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/links-interconnect.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/links-interconnect"
+      },
+      {
+        "title": "Patterns",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/patterns.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/patterns"
+      },
+      {
+        "title": "Reencode",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/reencode.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/reencode"
+      },
+      {
+        "title": "Microscope",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/microscope.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/microscope"
+      },
+      {
+        "title": "Symbols",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/symbols.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/symbols"
+      },
+      {
+        "title": "Friendly Neighbors",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/friendly-neighbors.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/friendly-neighbors"
+      },
+      {
+        "title": "So You Think You Can Spell",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/so-you-think-you-can-spell.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/so-you-think-you-can-spell"
+      },
+      {
+        "title": "Intersections",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/intersections.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/intersections"
+      },
+      {
+        "title": "This Puzzle Intentionally Left Blank",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/this-puzzle-intentionally-left-blank.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/this-puzzle-intentionally-left-blank"
+      },
+      {
+        "title": "Fridge Magnets",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/fridge-magnets.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/fridge-magnets"
+      },
+      {
+        "title": "Binoculars",
+        "url": "https://2020.galacticpuzzlehunt.com/puzzle/binoculars.html",
+        "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/binoculars"
+      }
+    ]
+  },
+  {
+    "sourceUrl": "https://2019.galacticpuzzlehunt.com/puzzles",
+    "puzzles": [
+      {
+        "title": "The Artifact",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/the-artifact.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/the-artifact.html"
+      },
+      {
+        "title": "The Astrologers",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/the-astrologers.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/the-astrologers.html"
+      },
+      {
+        "title": "The Archivists",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/the-archivists.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/the-archivists.html"
+      },
+      {
+        "title": "The Animal Trainers",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/the-animal-trainers.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/the-animal-trainers.html"
+      },
+      {
+        "title": "The Artists",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/the-artists.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/the-artists.html"
+      },
+      {
+        "title": "The Galactic Conference",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/the-galactic-conference.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/the-galactic-conference.html"
+      },
+      {
+        "title": "Cross Lines",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/cross-lines.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/cross-lines.html"
+      },
+      {
+        "title": "The Farmer's Dilemma",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/the-farmers-dilemma.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/the-farmers-dilemma.html"
+      },
+      {
+        "title": "Twitch Plays GPH",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/twitch-plays-gph.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/twitch-plays-gph.html"
+      },
+      {
+        "title": "An Erratic Puzzle",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/an-erratic-puzzle.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/an-erratic-puzzle.html"
+      },
+      {
+        "title": "Courage and Purity",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/courage-and-purity.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/courage-and-purity.html"
+      },
+      {
+        "title": "Line Plots",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/line-plots.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/line-plots.html"
+      },
+      {
+        "title": "Playing with Matches",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/playing-with-matches.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/playing-with-matches.html"
+      },
+      {
+        "title": "Ten Years Later",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/ten-years-later.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/ten-years-later.html"
+      },
+      {
+        "title": "Reunited",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/reunited.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/reunited.html"
+      },
+      {
+        "title": "Letters from the Expedition",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/letters-from-the-expedition.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/letters-from-the-expedition.html"
+      },
+      {
+        "title": "Polar Sales",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/polar-sales.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/polar-sales.html"
+      },
+      {
+        "title": "Darker Doki",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/darker-doki.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/darker-doki.html"
+      },
+      {
+        "title": "Something is Off",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/something-is-off.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/something-is-off.html"
+      },
+      {
+        "title": "Peaches",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/peaches.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/peaches.html"
+      },
+      {
+        "title": "Phone Lines",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/phone-lines.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/phone-lines.html"
+      },
+      {
+        "title": "The Meta Puzzle",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/the-meta-puzzle.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/the-meta-puzzle.html"
+      },
+      {
+        "title": "Make Your Own Crossword",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/make-your-own-crossword.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/make-your-own-crossword.html"
+      },
+      {
+        "title": "Road Trip",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/road-trip.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/road-trip.html"
+      },
+      {
+        "title": "Word Search II",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/word-search-ii.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/word-search-ii.html"
+      },
+      {
+        "title": "50/50",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/fifty-fifty.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/fifty-fifty.html"
+      },
+      {
+        "title": "Radio Broadcast",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/radio-broadcast.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/radio-broadcast.html"
+      },
+      {
+        "title": "Cuspidation",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/cuspidation.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/cuspidation.html"
+      },
+      {
+        "title": "Race for the Galaxy",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/race-for-the-galaxy.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/race-for-the-galaxy.html"
+      },
+      {
+        "title": "Galaxy Trucker",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/galaxy-trucker.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/galaxy-trucker.html"
+      },
+      {
+        "title": "The Last Databender",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/the-last-databender.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/the-last-databender.html"
+      },
+      {
+        "title": "Ministry of Word Searches",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/ministry-of-word-searches.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/ministry-of-word-searches.html"
+      },
+      {
+        "title": "A Crossword",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/a-crossword.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/a-crossword.html"
+      },
+      {
+        "title": "Colors",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/colors.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/colors.html"
+      },
+      {
+        "title": "Observatory",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/observatory.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/observatory.html"
+      },
+      {
+        "title": "Holistic",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/holistic.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/holistic.html"
+      },
+      {
+        "title": "Geography Lesson",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/geography-lesson.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/geography-lesson.html"
+      },
+      {
+        "title": "Where are They?",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/where-are-they.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/where-are-they.html"
+      },
+      {
+        "title": "Unsafe",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/unsafe.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/unsafe.html"
+      },
+      {
+        "title": "Puzzle of Dragons",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/puzzle-of-dragons.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/puzzle-of-dragons.html"
+      },
+      {
+        "title": "Research Center",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/research-center.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/research-center.html"
+      },
+      {
+        "title": "Image Search",
+        "url": "https://2019.galacticpuzzlehunt.com/puzzle/image-search.html",
+        "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/image-search.html"
+      }
+    ]
+  }
+]

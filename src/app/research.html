@@ -2,14 +2,17 @@
   <small>RECHERCHE AVEC DOT</small>
   <a class="guide" href="guide-dot.html" target="_blank" rel="noopener">Guide pour DOT ↗</a>
 </div>
-<h1>De la découverte à la création</h1>
-<p>Choisis les collections, vérifie les analyses et conserve les mécaniques dans ce navigateur.</p>
+<h1>{{ type }}</h1>
+<p>
+  Choisis les collections à analyser. DOT reçoit ta sélection quand tu lui transmets la mission. Tu
+  valides ensuite chaque fiche.
+</p>
 <details [open]="!lib.sources.length">
   <summary>Utiliser le guide dans une conversation DOT</summary>
   <p>
     Envoie le lien du guide dans ta conversation avec DOT. Ensuite, écris « Découvre » pour obtenir
-    cinq suggestions. Pour analyser ou reclasser, joins le fichier préparé ici. DOT ne voit pas tes
-    choix locaux.
+    cinq suggestions. Pour analyser ou reclasser, joins le fichier préparé ici. Le guide public ne
+    contient aucun de tes choix.
   </p>
   <div>
     <button (click)="copyGuide()">Copier la consigne et le lien</button
@@ -68,29 +71,30 @@
   </section>
 } @else if (step === 0) {
   <section>
-    <h2>Trouver de nouvelles collections</h2>
-    <p>
-      La demande de découverte exclut les liens déjà reçus. Tu peux aussi commencer avec les
-      archives d’essai, sans attendre DOT.
-    </p>
-    <div>
-      <input aria-label="Type de collection" [(ngModel)]="type" />
-      <button [disabled]="!type.trim()" (click)="download('discover')">
-        ↓ Demande de découverte
+    <div class="between">
+      <button (click)="download('discover')">↓ Demander des suggestions</button>
+      <button class="on" [disabled]="!job.selected.length" (click)="download('analyse')">
+        ↓ Mission d’analyse ({{ job.selected.length }})
       </button>
-      @if (samples.length) {
-        <button class="on" (click)="addExamples()">
-          Essayer avec {{ samples.length }} archives
-        </button>
-      }
     </div>
+    <p>
+      Joins le fichier à DOT, puis importe sa réponse ici. Chaque nouvelle mission exclut les fiches
+      déjà reçues.
+    </p>
+    <details>
+      <summary>Afficher les missions pour DOT</summary>
+      <label>Découverte<textarea readonly rows="5" [value]="discoveryJob | json"></textarea></label>
+      @if (job.selected.length) {
+        <label
+          >Analyse des collections acceptées<textarea
+            readonly
+            rows="8"
+            [value]="job | json"
+          ></textarea>
+        </label>
+      }
+    </details>
   </section>
-  <div class="between">
-    <h2>{{ job.selected.length }} sélection(s)</h2>
-    <button class="on" [disabled]="!job.selected.length" (click)="download('analyse')">
-      ↓ Sélection pour DOT
-    </button>
-  </div>
   @for (s of lib.sources; track s.url) {
     <article>
       <small
@@ -103,12 +107,17 @@
         <a [href]="s.url" target="_blank" rel="noopener noreferrer">{{ s.title }} ↗</a>
       </h2>
       <p>{{ s.description }}</p>
+      @if (count(s)) {
+        <button class="guide" (click)="browse.emit(s.url)">
+          Voir les {{ count(s) }} fiches de l’inventaire →
+        </button>
+      }
       <div>
         @if (s.decision === 'accepted') {
           @if (examples(s).length) {
             <button class="on" (click)="loadAnalyses(s)">
-              Essayer {{ examples(s).length }}
-              {{ examples(s).length === 1 ? 'analyse' : 'analyses' }}
+              Ajouter {{ examples(s).length }}
+              {{ examples(s).length === 1 ? 'analyse existante' : 'analyses existantes' }}
             </button>
           }
           <button (click)="decide(s, 'pending')">Retirer de la sélection</button>
@@ -125,7 +134,7 @@
     </article>
   } @empty {
     <article>
-      Importe les propositions de DOT ou essaie les archives ci-dessus pour commencer.
+      Télécharge la demande de suggestions pour ce thème, puis importe la réponse de DOT.
     </article>
   }
 } @else {

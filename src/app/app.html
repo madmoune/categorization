@@ -20,15 +20,13 @@
           <p>Utilise Recherche DOT pour importer les suggestions et les analyses.</p>
         </div>
       </div>
-      <button class="profile" (click)="firebase.user() ? firebase.signOut() : signIn()">
-        <span class="avatar">{{ firebase.user()?.displayName?.charAt(0) || 'L' }}</span
-        ><span
-          ><strong>{{ firebase.user()?.displayName || 'Connexion Google' }}</strong
-          ><small>{{
-            firebase.user() ? 'Connecté' : 'Mode démo — cliquer pour se connecter'
-          }}</small></span
-        ><span class="dots">•••</span>
-      </button>
+      <div class="profile">
+        <span class="avatar">{{ firebase.user()?.displayName?.charAt(0) || 'L' }}</span>
+        <span
+          ><strong>{{ firebase.user()?.displayName || 'Espace local' }}</strong
+          ><small>{{ store.status() }}</small></span
+        >
+      </div>
     </div>
   </aside>
   <main class="main">
@@ -45,18 +43,55 @@
                 : 'Vue d’ensemble'
         }}
       </div>
-      <div class="top-actions">
-        <button class="icon-button">♢</button
-        ><button class="avatar small" (click)="showProfile.set(!showProfile())">L</button>
+      <div class="theme">
+        @if (firebase.user()) {
+          <span>{{ store.status() }}</span>
+          <button [disabled]="store.busy() || store.dirty()" (click)="firebase.signOut()">
+            Déconnexion
+          </button>
+        } @else {
+          <button (click)="signIn()">Connexion Google</button>
+        }
+        @if (creating()) {
+          <input
+            placeholder="Ex. Jeux de société"
+            aria-label="Nom du thème"
+            [ngModel]="newTheme()"
+            (ngModelChange)="newTheme.set($event)"
+            (keyup.enter)="switchTheme(newTheme())"
+          />
+          <button (click)="switchTheme(newTheme())" [disabled]="!newTheme().trim()">Créer</button>
+          <button (click)="creating.set(false)">Annuler</button>
+        } @else {
+          <label
+            >Thème
+            <select [ngModel]="store.theme()" (ngModelChange)="switchTheme($event)">
+              @for (t of store.themes(); track t) {
+                <option [value]="t">{{ t }}</option>
+              }
+            </select></label
+          >
+          <button (click)="creating.set(true)">＋ Thème</button>
+        }
       </div>
     </header>
+    @if (store.error()) {
+      <p role="alert">
+        {{ store.error() }}
+        @if (store.account() && !store.busy()) {
+          <button (click)="store.sync()">Réessayer</button>
+        }
+      </p>
+    }
     @if (activeView() === 'research') {
-      <app-research />
+      @for (t of [store.theme()]; track [store.account(), t].join()) {
+        <app-research (browse)="browse($event)" />
+      }
     }
     <section class="content" *ngIf="activeView() === 'overview'">
       <div class="hero">
         <div>
-          <p class="eyebrow">INVENTAIRE DÉMO</p>
+          <p class="eyebrow">{{ store.theme() }}</p>
           <h1>Bonjour, bienvenue dans<br /><em>ton espace de connaissance.</em></h1>
           <p class="lead">Capture, organise et fais évoluer tes idées avec méthode.</p>
         </div>
@@ -78,7 +113,7 @@
       </div>
       <div class="section-heading">
         <div>
-          <p class="eyebrow">ACTIVITÉ RÉCENTE</p>
+          <p class="eyebrow">APERÇU</p>
           <h2>Ton inventaire</h2>
         </div>
         <button class="text-button" (click)="setView('catalog')">Voir tout <span>→</span></button>
@@ -86,8 +121,9 @@
       <div class="item-grid">
         <article class="item-card" *ngFor="let item of items().slice(0, 3)">
           <div class="item-top">
-            <span class="type-badge">{{ item.type }}</span
-            ><span class="item-date">{{ item.updatedAt }}</span>
+            <span class="type-badge">{{ item.type }}</span><span class="item-date">{{
+              item.updatedAt
+            }}</span>
           </div>
           <h3>{{ item.title }}</h3>
           <p>{{ item.summary }}</p>
@@ -108,7 +144,10 @@
         <div>
           <p class="eyebrow">BASE DE CONNAISSANCE</p>
           <h1>Mon inventaire</h1>
-          <p class="lead">Tout ce que tu veux retenir, classer et revisiter.</p>
+          <p class="lead">
+            {{ store.library().sources.length }} collections · {{ items().length }} fiches ·
+            {{ analyzed() }} analyses disponibles
+          </p>
         </div>
         <button class="primary-button" (click)="showNewItem.set(true)">＋ Nouvel élément</button>
       </div>
@@ -121,29 +160,79 @@
             placeholder="Rechercher dans l’inventaire…"
           />
         </div>
-        <button class="filter">☷ Filtrer</button><button class="filter">↕ Trier</button>
+        <select
+          class="filter"
+          aria-label="Filtrer par collection"
+          [ngModel]="hunt()"
+          (ngModelChange)="hunt.set($event)"
+        >
+          <option value="">Toutes les collections</option>
+          @for (s of store.library().sources; track s.url) {
+            <option [value]="s.url">{{ s.title }}</option>
+          }
+        </select>
+        <button
+          class="filter"
+          [attr.aria-pressed]="onlyAnalysis()"
+          (click)="onlyAnalysis.set(!onlyAnalysis())"
+        >
+          {{ onlyAnalysis() ? 'Toutes les fiches' : 'Avec analyse' }}
+        </button>
+      </div>
+      <div class="catalog-info">
+        <strong>{{ filteredItems().length }} résultat(s)</strong>
+        <span>Index public et fiches du thème · Les aperçus ne sont pas validés.</span>
+        <button class="text-button" (click)="setView('research')">
+          Gérer les sélections et les analyses →
+        </button>
       </div>
       <div class="catalog-list">
         <article class="catalog-row" *ngFor="let item of filteredItems()">
           <div class="row-symbol">{{ item.type === 'Énigme' ? '✦' : '▤' }}</div>
           <div class="row-main">
             <div class="row-title">
-              <h3>{{ item.title }}</h3>
+              <h3>
+                @if (item.url) {
+                  <a [href]="item.url" target="_blank" rel="noopener">{{ item.title }} ↗</a>
+                } @else {
+                  {{ item.title }}
+                }
+              </h3>
               <span class="type-badge">{{ item.type }}</span>
             </div>
-            <p>{{ item.summary }}</p>
+            @if (item.sourceUrl) {
+              <p>
+                <a [href]="item.sourceUrl" target="_blank" rel="noopener">{{ item.updatedAt }}</a>
+                @if (item.solutionUrl) {
+                  · <a [href]="item.solutionUrl" target="_blank" rel="noopener">Corrigé ↗</a>
+                }
+              </p>
+              @if (item.principle) {
+                <details>
+                  <summary>Lire l’analyse</summary>
+                  <p>{{ item.summary }}</p>
+                  <strong>Principe réutilisable</strong>
+                  <p>{{ item.principle }}</p>
+                </details>
+              }
+            } @else {
+              <p>{{ item.summary }}</p>
+            }
             <div class="tags">
               <span *ngFor="let tag of item.tags">#{{ tag }}</span>
             </div>
           </div>
           <div class="row-meta">
-            <span class="category">{{ item.category }}</span
-            ><span class="status" [class.done]="item.status === 'Classé'">{{ item.status }}</span
-            ><small>{{ item.updatedAt }}</small>
+            <span class="category">{{ item.category }}</span><span
+              class="status"
+              [class.done]="item.status === 'Classé'"
+              >{{ item.status }}</span
+            ><small *ngIf="!item.sourceUrl">{{ item.updatedAt }}</small>
           </div>
         </article>
         <div class="empty" *ngIf="!filteredItems().length">
-          Aucun élément ne correspond à ta recherche.
+          Aucune fiche pour cette sélection.
+          <button class="text-button" (click)="clearFilters()">Réinitialiser les filtres</button>
         </div>
       </div>
     </section>

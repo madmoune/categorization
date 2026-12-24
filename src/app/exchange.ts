@@ -3,6 +3,7 @@ export type Source = {
   url: string;
   description: string;
   type: string;
+  puzzles?: { url: string; title: string; solutionUrl?: string }[];
   decision: 'pending' | 'accepted' | 'rejected';
 };
 export type Analysis = {
@@ -25,7 +26,7 @@ export function discovery(type: string, lib: Library) {
   return {
     version: 1,
     guide,
-    task: 'Consulte le guide, phase 1. Trouve cinq éditions terminées de plusieurs organisateurs avec des corrigés officiels accessibles. Exclus les éditions déjà vues. Retourne uniquement le contenu de response en français, sans analyse.',
+    task: 'Consulte le guide, phase 1. Trouve cinq collections publiques correspondant au thème indiqué par type. Pour des puzzle hunts, choisis des éditions terminées avec corrigés. Recopie type à l’identique. Exclus les éditions déjà vues. Retourne uniquement le contenu de response en français, sans analyse.',
     type,
     seen: lib.sources.map((s) => s.url),
     response: {
@@ -45,7 +46,7 @@ export function assignment(lib: Library) {
   return {
     version: 1,
     guide,
-    task: 'Consulte le guide, phase 2. Analyse au maximum dix éléments des seules collections sélectionnées. Exclus les liens listés dans alreadyReceived. Vérifie les corrigés et décris le déclic, les opérations et l’extraction sans révéler la réponse. Retourne le contenu de response en français.',
+    task: 'Consulte le guide, phase 2. Ouvre les index des seules collections sélectionnées et recense leurs éléments dans puzzles. Analyse au maximum dix éléments par lot. Exclus les liens listés dans alreadyReceived. Vérifie les corrigés et décris le déclic, les opérations et l’extraction sans révéler la réponse. Retourne le contenu de response en français.',
     vocabulary: vocabulary(lib),
     selected: lib.sources
       .filter((s) => s.decision === 'accepted')
@@ -57,6 +58,14 @@ export function assignment(lib: Library) {
       })),
     response: {
       version: 1,
+      puzzles: [
+        {
+          sourceUrl: 'URL exacte de la collection sélectionnée',
+          url: 'URL de la fiche',
+          title: 'Titre',
+          solutionUrl: 'URL du corrigé si disponible, sinon omettre ce champ',
+        },
+      ],
       analyses: [
         {
           sourceUrl: 'URL exacte de la collection sélectionnée',
@@ -97,6 +106,30 @@ export function receive(lib: Library, raw: string, kind: 'sources' | 'analyses')
     throw Error('Fichier attendu : ' + kind + ' (version 1).');
   const sources = [...lib.sources],
     analyses = [...lib.analyses];
+  if (kind === 'analyses' && data.puzzles !== undefined) {
+    if (!Array.isArray(data.puzzles)) throw Error('Index incorrect.');
+    for (const p of data.puzzles) {
+      const sourceUrl = link(p.sourceUrl);
+      const i = sources.findIndex((s) => s.url === sourceUrl && s.decision === 'accepted');
+      if (i < 0) throw Error('Collection non acceptée : ' + sourceUrl);
+      const source = sources[i],
+        url = link(p.url);
+      const puzzles = source.puzzles ?? [];
+      if (!puzzles.some((item) => item.url === url)) {
+        sources[i] = {
+          ...source,
+          puzzles: [
+            ...puzzles,
+            {
+              url,
+              title: field(p.title),
+              ...(p.solutionUrl ? { solutionUrl: link(p.solutionUrl) } : {}),
+            },
+          ],
+        };
+      }
+    }
+  }
   for (const row of data[kind]) {
     const url = link(row.url),
       title = field(row.title),

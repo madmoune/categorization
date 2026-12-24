@@ -1,7 +1,7 @@
 {
   "version": 1,
   "guide": "https://madmoune.github.io/categorization/guide-dot.html",
-  "task": "Consulte le guide, phase 1. Trouve cinq éditions terminées de plusieurs organisateurs avec des corrigés officiels accessibles. Exclus les éditions déjà vues. Retourne uniquement le contenu de response en français, sans analyse.",
+  "task": "Consulte le guide, phase 1. Trouve cinq collections publiques correspondant au thème indiqué par type. Pour des puzzle hunts, choisis des éditions terminées avec corrigés. Recopie type à l’identique. Exclus les éditions déjà vues. Retourne uniquement le contenu de response en français, sans analyse.",
   "type": "Puzzle hunt",
   "seen": [],
   "response": {

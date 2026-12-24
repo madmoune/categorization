@@ -1,3 +1,4 @@
+import { FirebaseService } from './firebase.service';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Research } from './research';
@@ -7,6 +8,9 @@ import sample from '../../public/exemples/analyses.json';
 
 describe('Parcours de recherche dans Angular', () => {
   beforeEach(() => {
+    TestBed.overrideProvider(FirebaseService, {
+      useValue: { watch: () => () => {}, user: () => null },
+    });
     localStorage.removeItem('categorization.research.v1');
   });
   afterEach(() => {
@@ -39,12 +43,13 @@ describe('Parcours de recherche dans Angular', () => {
   it('guide, sélection, approbation, filtre et reclassement avec comparaison', () => {
     const { ui, app, click, paste, fixture } = open();
     expect(ui.querySelector('a')?.getAttribute('href')).toBe('guide-dot.html');
-    click('Essayer avec 5 archives');
     expect(ui.querySelectorAll('article')).toHaveLength(5);
+    expect(app.store.entries()).toHaveLength(182);
+    expect(app.store.entries().filter((e) => e.preview)).toHaveLength(10);
     expect(assignment(app.lib).selected).toHaveLength(0);
     click('Accepter');
     expect(assignment(app.lib).selected.map((s) => s.url)).toEqual([suggestions.sources[0].url]);
-    click('Essayer 3 analyses');
+    click('Ajouter 3 analyses');
     expect(ui.querySelectorAll('article')).toHaveLength(3);
     expect(ui.querySelector('article a[href*="/solution/"]')?.getAttribute('href')).toBe(
       sample.analyses[0].solutionUrl,
@@ -116,9 +121,8 @@ describe('Parcours de recherche dans Angular', () => {
   });
   it('permet de refuser une proposition et protège les décisions', async () => {
     const { app, click, paste, ui, fixture } = open();
-    click('Essayer avec');
     click('Accepter');
-    click('Essayer 3');
+    click('Ajouter 3');
     click('Valider');
     click('Valider');
     paste({
@@ -142,7 +146,6 @@ describe('Parcours de recherche dans Angular', () => {
   });
   it('rejette les liens de corrigé mal formés et les fichiers ambigus', () => {
     const { app, click } = open();
-    click('Essayer avec');
     click('Accepter');
     app.importResponse(
       JSON.stringify({

@@ -48,4 +48,14 @@ describe('DOT', () => {
   });
   it('refuse les liens non web', () =>
     expect(() => receive(init(), list.replace(url, 'javascript:void(0)'), 'sources')).toThrow());
+  it('accepte un index seulement pour les hunts sélectionnés', () => {
+    const lib = init();
+    const puzzle = { sourceUrl: url, url: url + 'q', title: 'Autre' };
+    const data = JSON.stringify({ ...JSON.parse(response), puzzles: [puzzle, puzzle] });
+    expect(() => receive(lib, data, 'analyses')).toThrow();
+    lib.sources[0].decision = 'accepted';
+    const result = receive(lib, data, 'analyses');
+    expect(result.sources[0].puzzles).toHaveLength(1);
+    expect(lib.sources[0].puzzles).toBeUndefined();
+  });
 });

@@ -1,4 +1,5 @@
-import { Component, ChangeDetectorRef, inject } from '@angular/core';
+import { Component, ChangeDetectorRef, inject, output } from '@angular/core';
+import { JsonPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
   Analysis,
@@ -16,45 +17,39 @@ import {
   applyProposals,
 } from './exchange';
 
-import sampleSources from '../../public/exemples/suggestions.json';
+import { LibraryStore } from './library';
 import sampleAnalyses from '../../public/exemples/analyses.json';
 
 @Component({
   selector: 'app-research',
-  imports: [FormsModule],
+  imports: [FormsModule, JsonPipe],
   templateUrl: './research.html',
   styleUrl: './research.scss',
 })
 export class Research {
-  readonly key = 'categorization.research.v1';
-  lib: Library = { sources: [], analyses: [] };
+  readonly store = inject(LibraryStore);
+  readonly browse = output<string>();
+  get lib() {
+    return this.store.library();
+  }
+  get type() {
+    return this.store.theme();
+  }
   private readonly cd = inject(ChangeDetectorRef);
   readonly guide = guide;
-  type = 'Puzzle hunt';
+
   criterion = '';
   response = '';
   changes: Proposal[] = [];
   showPaste = false;
   sourceFilter = '';
   status: 'pending' | 'rejected' | 'all' = 'pending';
-  private saved: string | null = null;
   step = 0;
   message = '';
-  locked = false;
   filter = '';
   edit?: Analysis;
   draft?: Analysis;
   tags = '';
-  constructor() {
-    try {
-      const saved = localStorage.getItem(this.key);
-      this.saved = saved;
-      if (saved) this.lib = JSON.parse(saved);
-    } catch {
-      this.locked = true;
-      this.message = 'Stockage local inaccessible. Écriture suspendue.';
-    }
-  }
   get job() {
     return assignment(this.lib);
   }
@@ -81,8 +76,11 @@ export class Research {
   get selection(): Library {
     return { sources: this.lib.sources, analyses: this.visible };
   }
-  get samples() {
-    return sampleSources.sources.filter((s) => !this.lib.sources.some((x) => x.url === s.url));
+  count(s: Source) {
+    return this.store.entries().filter((e) => e.source.url === s.url).length;
+  }
+  get discoveryJob() {
+    return discovery(this.type, this.lib);
   }
   examples(s: Source) {
     return sampleAnalyses.analyses.filter(
@@ -90,9 +88,6 @@ export class Research {
         a.sourceUrl === s.url &&
         !this.lib.analyses.some((x) => x.sourceUrl === s.url && x.url === a.url),
     );
-  }
-  addExamples() {
-    this.importResponse(JSON.stringify(sampleSources));
   }
   loadAnalyses(s: Source) {
     this.importResponse(JSON.stringify({ version: 1, analyses: this.examples(s) }));
@@ -110,26 +105,12 @@ export class Research {
     this.step = step;
     this.filter = '';
     this.edit = undefined;
-    if (!this.locked) this.message = '';
+    this.message = '';
   }
   save(next: Library) {
-    if (this.locked) return false;
-    try {
-      if (localStorage.getItem(this.key) !== this.saved) {
-        this.message =
-          'Les données ont changé dans une autre fenêtre. Recharge la page avant de continuer.';
-        return false;
-      }
-      const raw = JSON.stringify(next);
-      localStorage.setItem(this.key, raw);
-      this.saved = raw;
-      this.lib = next;
-      this.message = '';
-      return true;
-    } catch {
-      this.message = 'Enregistrement impossible. Vérifie l’espace disponible.';
-      return false;
-    }
+    const ok = this.store.save(next);
+    this.message = ok ? '' : this.store.error();
+    return ok;
   }
   decide(s: Source, decision: Source['decision']) {
     this.save({
@@ -169,9 +150,12 @@ export class Research {
   async read(input: HTMLInputElement) {
     const file = input.files?.[0];
     if (!file) return;
+    const theme = this.type,
+      account = this.store.account();
     input.value = '';
     try {
-      this.importResponse(await file.text());
+      const raw = await file.text();
+      if (theme === this.type && account === this.store.account()) this.importResponse(raw);
     } catch {
       this.message = 'Fichier illisible.';
     } finally {
