@@ -55,6 +55,7 @@ a {
   color: inherit;
 }
 button,
+select,
 input,
 textarea {
   font: inherit;
@@ -82,7 +83,7 @@ button:disabled {
   opacity: 0.5;
   cursor: default;
 }
-label input,
+label input:not([type='checkbox']),
 textarea,
 .wide {
   display: block;
@@ -92,4 +93,58 @@ textarea,
 [role='status'] {
   background: #fff2cc;
   padding: 12px;
+}
+details {
+  margin: 18px 0 0;
+  background: white;
+  border: 1px solid #dae3d6;
+  border-radius: 12px;
+  padding: 16px;
+}
+summary,
+.guide {
+  font-weight: 600;
+  color: #285440;
+  cursor: pointer;
+}
+.filters {
+  margin-top: 20px;
+}
+.filters input,
+section input {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.filters select {
+  flex: 1 1 150px;
+  min-width: 0;
+  width: 100%;
+}
+label {
+  font-weight: 600;
+  display: block;
+  margin-top: 12px;
+}
+input[type='checkbox'] {
+  accent-color: #224737;
+  width: 17px;
+  height: 17px;
+}
+div a {
+  max-width: 100%;
+}
+section h2 {
+  margin-top: 0;
+}
+button:hover:not(:disabled) {
+  box-shadow: 0 2px 8px #21332518;
+}
+@media (max-width: 650px) {
+  section,
+  article {
+    padding: 16px;
+  }
+  .tabs button {
+    width: 100%;
+  }
 }

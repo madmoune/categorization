@@ -9,13 +9,24 @@ npm install
 npm start
 ```
 
-La première version fonctionne en mode démo local. Les données sont en mémoire dans le navigateur pour permettre de tester l’UX immédiatement.
+## Recherche DOT
+
+[Ouvrir l’application](https://madmoune.github.io/categorization/) · [Guide public pour DOT](https://madmoune.github.io/categorization/guide-dot.html)
+
+Le guide est un fichier HTML statique dans `public/guide-dot.html`. DOT peut le lire sans exécuter Angular. Son URL figure aussi dans chaque demande JSON. Le guide ne donne accès à aucune donnée personnelle. La bibliothèque de recherche est conservée dans le stockage local de ce navigateur. L’inventaire de démonstration est indépendant et reste en mémoire.
+
+1. Dans **Recherche DOT**, copie la consigne et le lien une fois dans une conversation avec DOT. Écris ensuite « Découvre » ou joins une demande de découverte pour exclure les URL déjà vues.
+2. Importe le JSON ou colle la réponse. Accepte les collections voulues. Envoie **Sélection pour DOT** pour traiter dix énigmes au maximum. Génère une nouvelle sélection après chaque import pour exclure les fiches déjà reçues.
+3. Vérifie les corrigés, puis valide les fiches. Dans **Bibliothèque**, filtre par collection, catégorie ou mécanique. Exporte les principes pour ChatGPT ou le JSON des fiches visibles.
+4. Pour harmoniser les termes, choisis **Reclasser avec DOT**. Importe ses propositions, décoche les changements à ignorer et confirme. Les décisions et le texte restent inchangés.
+
+Pour tester sans DOT, utilise **Essayer avec 5 archives**, accepte une édition puis charge ses exemples. Ces dix analyses sont un échantillon documentaire tiré de corrigés publics. Les exemples ne sont pas ajoutés par défaut.
 
 ## Firebase / connexion Google
 
 Créer un projet dans [Firebase Console](https://console.firebase.google.com/), activer Authentication > Google et Firestore, puis remplacer les valeurs de `src/app/firebase.config.ts`. Publier ensuite `firestore.rules` depuis la console ou avec Firebase CLI. Les documents sont prévus pour être limités à `request.auth.uid`.
 
-## Workflow IA
+## Inventaire de démonstration
 
 1. Exporter les éléments en JSON.
 2. Les faire analyser dans ChatGPT en demandant de respecter le format `{ "items": [...] }`.
@@ -24,7 +35,7 @@ Créer un projet dans [Firebase Console](https://console.firebase.google.com/), 
 
 ## GitHub Pages
 
-Le script `npm run deploy` construit l’application avec `/categorization/` comme base URL et publie le dossier de build sur la branche `gh-pages`.
+GitHub Actions déploie le contenu de `dist/categorization/browser` à chaque push sur `main`. Pour vérifier localement, lancer `npm test -- --watch=false` puis `npm run build -- --base-href=/categorization/`.
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.8.
 

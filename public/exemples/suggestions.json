@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "type": "Puzzle hunt",
+      "title": "Galactic Puzzle Hunt 2022",
+      "url": "https://2022.galacticpuzzlehunt.com/puzzles",
+      "description": "Une première série présentée comme un examen. Plusieurs énigmes se prêtent à deux lectures. Les corrigés distinguent les deux parcours."
+    },
+    {
+      "type": "Puzzle hunt",
+      "title": "Huntinality 2022",
+      "url": "https://2022.huntinality.com/puzzles",
+      "description": "Une entreprise fictive et son test bêta. Les premières énigmes associent images et mots. Le site liste les corrigés par manche."
+    },
+    {
+      "type": "Puzzle hunt",
+      "title": "MIT Mystery Hunt 2024 — Epilogue",
+      "url": "https://epilogue.mitmh2024.com/puzzles",
+      "description": "Un épilogue court pour comparer des interactions dans le navigateur et des jeux de langue. Indices et corrigés sont consultables séparément."
+    },
+    {
+      "type": "Puzzle hunt",
+      "title": "Galactic Puzzle Hunt 2020",
+      "url": "https://2020.galacticpuzzlehunt.com/puzzles",
+      "description": "Une entrée en matière visuelle avec des mini-énigmes et des séries à reconnaître. Chaque fiche de la première manche renvoie à sa solution."
+    },
+    {
+      "type": "Puzzle hunt",
+      "title": "Galactic Puzzle Hunt 2019",
+      "url": "https://2019.galacticpuzzlehunt.com/puzzles",
+      "description": "Un cadre archéologique pour explorer les méta-énigmes et les langues. Les corrigés expliquent comment les réponses précédentes s’assemblent."
+    }
+  ]
+}

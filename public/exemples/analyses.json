@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "analyses": [
+    {
+      "sourceUrl": "https://2022.galacticpuzzlehunt.com/puzzles",
+      "url": "https://2022.galacticpuzzlehunt.com/puzzle/naval-conflict",
+      "title": "Naval Conflict",
+      "category": "Logique",
+      "mechanics": [
+        "Déduction sur grille",
+        "Superposition",
+        "Lecture par masque"
+      ],
+      "description": "Résoudre trois grilles de bataille navale. Les cases occupées trois fois donnent une première lecture. Les cases occupées une seule fois indiquent comment traiter les intersections comme des fous aux échecs. Lire les cases hors d’attaque.",
+      "principle": "Construire trois masques qui ne se recoupent jamais exactement deux fois. Les cases uniques donnent la règle et les cases communes déterminent une zone à exclure. Tester la lecture dans les deux zones.",
+      "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/naval-conflict",
+      "evidence": "https://2022.galacticpuzzlehunt.com/solution/naval-conflict — Le corrigé distingue les cases communes, exclusives et non attaquées."
+    },
+    {
+      "sourceUrl": "https://2022.galacticpuzzlehunt.com/puzzles",
+      "url": "https://2022.galacticpuzzlehunt.com/puzzle/extreme-anagrams",
+      "title": "Extreme Anagrams",
+      "category": "Langage",
+      "mechanics": [
+        "Anagramme",
+        "Indexation",
+        "Acrostiche"
+      ],
+      "description": "Reconstituer des phrases connues dont les lettres ont été triées, à partir des longueurs, majuscules et signes conservés. Lire les positions marquées dans les originaux. Une ponctuation en trop invite à réanagrammer les initiales.",
+      "principle": "Brouiller des suites tout en préservant leur silhouette. Vérifier que chaque suite retrouve un seul original. Réutiliser les marques inexpliquées pour signaler une seconde lecture.",
+      "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/extreme-anagrams",
+      "evidence": "https://2022.galacticpuzzlehunt.com/solution/extreme-anagrams — Deux entrées visuellement identiques dans l’index partagent ce corrigé. Une seule fiche est retenue."
+    },
+    {
+      "sourceUrl": "https://2022.galacticpuzzlehunt.com/puzzles",
+      "url": "https://2022.galacticpuzzlehunt.com/puzzle/whats-the-difference",
+      "title": "What's the Difference?",
+      "category": "Observation",
+      "mechanics": [
+        "Identification visuelle",
+        "Appariement",
+        "Chaînage",
+        "Lettre différente",
+        "Métadonnées"
+      ],
+      "description": "Nommer les sujets principaux puis les détails ajoutés au zoom. Chaque détail diffère d’une lettre d’un autre sujet. Former un cycle et lire les lettres qui changent. Les villes indiquées par les coordonnées des images donnent un second cycle.",
+      "principle": "Donner deux attributs à chaque objet. Le second pointe vers le premier d’un autre par un écart minimal. Vérifier que les liens forment un cycle unique et signaler le départ.",
+      "solutionUrl": "https://2022.galacticpuzzlehunt.com/solution/whats-the-difference",
+      "evidence": "https://2022.galacticpuzzlehunt.com/solution/whats-the-difference — Les tableaux du corrigé montrent les deux cycles, visuel et géographique."
+    },
+    {
+      "sourceUrl": "https://2022.huntinality.com/puzzles",
+      "url": "https://2022.huntinality.com/puzzles/accept_cookies",
+      "title": "Accept Cookies",
+      "category": "Langage",
+      "mechanics": [
+        "Identification visuelle",
+        "Tri",
+        "Indexation"
+      ],
+      "description": "Identifier les variétés illustrées pour ordonner les lignes. Chaque définition de quatre mots donne une réponse de quatre lettres. La position du seul mot de quatre lettres indique quelle lettre extraire. Interpréter le résultat comme une dernière définition.",
+      "principle": "Faire porter l’ordre des lignes par les illustrations et la position à lire par la forme de la consigne. Imposer un seul mot repère par ligne et vérifier que le tri est sans égalité.",
+      "solutionUrl": "https://2022.huntinality.com/solutions/accept_cookies",
+      "evidence": "https://2022.huntinality.com/solutions/accept_cookies — Le corrigé justifie le tri alphabétique et la position du mot repère."
+    },
+    {
+      "sourceUrl": "https://2022.huntinality.com/puzzles",
+      "url": "https://2022.huntinality.com/puzzles/bugcat",
+      "title": "Bugcat",
+      "category": "Langage",
+      "mechanics": [
+        "Identification visuelle",
+        "Concaténation",
+        "Appariement",
+        "Lettre en trop"
+      ],
+      "description": "Reconnaître les deux animaux de chaque hybride. En accolant leurs noms puis en retirant une lettre, on retrouve une réponse aux définitions. Lire les lettres retirées dans l’ordre des images.",
+      "principle": "Assembler des paires de fragments reconnaissables. Associer chaque paire à une cible plus courte d’un signe. Tester que chaque paire admet une seule cible et que le signe excédentaire est déterminé.",
+      "solutionUrl": "https://2022.huntinality.com/solutions/bugcat",
+      "evidence": "https://2022.huntinality.com/solutions/bugcat — Le tableau associe les hybrides à leurs mots et aux lettres supplémentaires."
+    },
+    {
+      "sourceUrl": "https://epilogue.mitmh2024.com/puzzles",
+      "url": "https://epilogue.mitmh2024.com/puzzle/exotic-fen",
+      "title": "Exotic Fen",
+      "category": "Interaction",
+      "mechanics": [
+        "Changement d’état",
+        "Recoupement",
+        "Synchronisation",
+        "Tri"
+      ],
+      "description": "Le contenu change hors du champ de vision. Recouper les indices entre deux visites, puis conserver certains objets à l’écran. Plusieurs fenêtres permettent de les immobiliser simultanément et de lire la configuration ordonnée.",
+      "principle": "Laisser varier uniquement les éléments hors champ. Apprendre à stabiliser une partie du système avant de coordonner plusieurs vues. Vérifier que tous les états nécessaires sont atteignables.",
+      "solutionUrl": "https://epilogue.mitmh2024.com/solution/exotic-fen",
+      "evidence": "https://epilogue.mitmh2024.com/solution/exotic-fen — Le corrigé explique les quatre niveaux et le partage d’état. Analyse documentaire, sans rejouer les interactions."
+    },
+    {
+      "sourceUrl": "https://epilogue.mitmh2024.com/puzzles",
+      "url": "https://epilogue.mitmh2024.com/puzzle/a-safe-car",
+      "title": "A Safe Car",
+      "category": "Langage",
+      "mechanics": [
+        "Recherche documentaire",
+        "Appariement",
+        "Mot commun",
+        "Anagramme"
+      ],
+      "description": "Retrouver des slogans à partir de poèmes qui les paraphrasent. Isoler le seul mot commun à chaque paire. La suite forme une définition cryptique combinant suppression d’une lettre et anagramme.",
+      "principle": "Paraphraser des références publiques en ne conservant qu’un mot par paire. Faire des mots conservés une instruction. Contrôler chaque intersection et la longueur finale.",
+      "solutionUrl": "https://epilogue.mitmh2024.com/solution/a-safe-car",
+      "evidence": "https://epilogue.mitmh2024.com/solution/a-safe-car — Le corrigé confronte les paires de textes et détaille la définition finale."
+    },
+    {
+      "sourceUrl": "https://2020.galacticpuzzlehunt.com/puzzles",
+      "url": "https://2020.galacticpuzzlehunt.com/puzzle/unscience-an-animal.html",
+      "title": "#UnscienceAnAnimal",
+      "category": "Associations",
+      "mechanics": [
+        "Identification visuelle",
+        "Série incomplète",
+        "Indexation",
+        "Tri"
+      ],
+      "description": "Reconnaître des listes ordonnées. Deux entrées semblent manquer dans chacune, mais l’animal remplace l’une des deux. Indexer dans l’autre avec le nombre donné et trier les lettres selon le rang du remplacement.",
+      "principle": "Créer deux lacunes dans chaque série. Une substitution fournit le rang de lecture et la lacune restante fournit la matière à indexer. Vérifier que les rangs forment une permutation complète.",
+      "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/unscience-an-animal",
+      "evidence": "https://2020.galacticpuzzlehunt.com/solution/unscience-an-animal — Le corrigé distingue les deux lacunes et explique la fausse piste de l’ordre affiché."
+    },
+    {
+      "sourceUrl": "https://2020.galacticpuzzlehunt.com/puzzles",
+      "url": "https://2020.galacticpuzzlehunt.com/puzzle/breakfast-time.html",
+      "title": "Breakfast Time!",
+      "category": "Composition",
+      "mechanics": [
+        "Décodage",
+        "Mots imbriqués",
+        "Déduction sur grille",
+        "Assemblage"
+      ],
+      "description": "Cinq problèmes utilisent des formats différents, dont des signaux courts et longs, des mots emboîtés et des grilles. Juxtaposer leurs résultats dans l’ordre du menu pour composer une définition commune à résoudre.",
+      "principle": "Répartir les mots d’une définition entre des mini-défis autonomes. Utiliser le décor pour imposer leur ordre et lever une ambiguïté finale. Tester la définition séparément.",
+      "solutionUrl": "https://2020.galacticpuzzlehunt.com/solution/breakfast-time",
+      "evidence": "https://2020.galacticpuzzlehunt.com/solution/breakfast-time — Les sections du corrigé détaillent chaque mini-défi puis leur combinaison."
+    },
+    {
+      "sourceUrl": "https://2019.galacticpuzzlehunt.com/puzzles",
+      "url": "https://2019.galacticpuzzlehunt.com/puzzle/the-artifact.html",
+      "title": "The Artifact",
+      "category": "Méta-énigme",
+      "mechanics": [
+        "Complétion",
+        "Permutation",
+        "Identification de langue",
+        "Indexation"
+      ],
+      "description": "Insérer les réponses de la manche dans des indices. Résoudre puis permuter les lettres selon les positions numérotées. Chaque résultat désigne un nombre dans une langue. Associer chaque réponse initiale à une expression commençant par cette langue et indexer dans le second mot.",
+      "principle": "Faire servir les réponses deux fois. Une permutation produit à la fois une famille et un rang. Utiliser la famille pour retrouver un partenaire de la réponse et le rang pour en extraire un signe. Vérifier les ambiguïtés par recoupement.",
+      "solutionUrl": "https://2019.galacticpuzzlehunt.com/solution/the-artifact.html",
+      "evidence": "https://2019.galacticpuzzlehunt.com/solution/the-artifact.html — Les auteurs décrivent les possibilités de traduction concurrentes et leur désambiguïsation."
+    }
+  ]
+}

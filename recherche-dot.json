@@ -1,6 +1,7 @@
 {
   "version": 1,
-  "task": "Trouve toi-même 10 nouvelles collections de ce type sur le web. Pour les puzzle hunts, privilégie les éditions terminées avec archives et solutions publiques. Vérifie les liens officiels, décris en français leur intérêt sans spoiler. Ne fais aucune analyse individuelle. Évite les URL déjà vues. Renvoie un fichier JSON conforme au modèle response uniquement.",
+  "guide": "https://madmoune.github.io/categorization/guide-dot.html",
+  "task": "Consulte le guide, phase 1. Trouve cinq éditions terminées de plusieurs organisateurs avec des corrigés officiels accessibles. Exclus les éditions déjà vues. Retourne uniquement le contenu de response en français, sans analyse.",
   "type": "Puzzle hunt",
   "seen": [],
   "response": {

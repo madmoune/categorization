@@ -1,45 +1,94 @@
-<small>RECHERCHE AVEC DOT</small>
+<div class="between">
+  <small>RECHERCHE AVEC DOT</small>
+  <a class="guide" href="guide-dot.html" target="_blank" rel="noopener">Guide pour DOT ↗</a>
+</div>
 <h1>De la découverte à la création</h1>
-<p>Échange de fichiers manuel · Données enregistrées dans ce navigateur uniquement.</p>
+<p>Choisis les collections, vérifie les analyses et conserve les mécaniques dans ce navigateur.</p>
+<details [open]="!lib.sources.length">
+  <summary>Utiliser le guide dans une conversation DOT</summary>
+  <p>
+    Envoie le lien du guide dans ta conversation avec DOT. Ensuite, écris « Découvre » pour obtenir
+    cinq suggestions. Pour analyser ou reclasser, joins le fichier préparé ici. DOT ne voit pas tes
+    choix locaux.
+  </p>
+  <div>
+    <button (click)="copyGuide()">Copier la consigne et le lien</button
+    ><a href="guide-dot.html" target="_blank" rel="noopener">{{ guide }}</a>
+  </div>
+</details>
 <div class="tabs">
-  <button [class.on]="step === 0" (click)="go(0)">
+  <button [disabled]="!!changes.length" [class.on]="step === 0" (click)="go(0)">
     01　Suggestions ({{ lib.sources.length }})
   </button>
-  <button [class.on]="step === 1" (click)="go(1)">02　À réviser ({{ pending.length }})</button>
-  <button [class.on]="step === 2" (click)="go(2)">03　Bibliothèque ({{ approved.length }})</button>
+  <button [disabled]="!!changes.length" [class.on]="step === 1" (click)="go(1)">
+    02　À réviser ({{ pending.length }})
+  </button>
+  <button [disabled]="!!changes.length" [class.on]="step === 2" (click)="go(2)">
+    03　Bibliothèque ({{ approved.length }})
+  </button>
 </div>
+@if (!changes.length) {
+  <div class="between">
+    <div>
+      <button (click)="file.click()">↑ Importer la réponse de DOT</button>
+      <input hidden #file type="file" accept=".json,application/json" (change)="read(file)" />
+      <button (click)="showPaste = !showPaste">
+        {{ showPaste ? 'Fermer' : 'Coller du JSON' }}
+      </button>
+    </div>
+    <small>Suggestions, analyses ou classement</small>
+  </div>
+  @if (showPaste) {
+    <label>Réponse de DOT<textarea rows="5" [(ngModel)]="response"></textarea></label>
+    <button class="on" [disabled]="!response.trim()" (click)="importResponse(response)">
+      Importer le texte
+    </button>
+  }
+}
 @if (message) {
   <p role="status">{{ message }}</p>
 }
-@if (step === 0) {
+@if (changes.length) {
   <section>
-    <h2>Demander une sélection à DOT</h2>
+    <h2>Comparer les classements</h2>
+    <p>Décoche les propositions à ignorer. Seules les catégories et les mécaniques changeront.</p>
+    @for (c of changes; track c.item) {
+      <article>
+        <label><input type="checkbox" [(ngModel)]="c.selected" /> {{ c.item.title }}</label>
+        <p>Avant · {{ c.item.category }} — {{ c.item.mechanics.join(' / ') }}</p>
+        <strong>Après · {{ c.after.category }} — {{ c.after.mechanics.join(' / ') }}</strong>
+      </article>
+    }
+    <div>
+      <button class="on" [disabled]="!selectedCount" (click)="apply()">
+        Appliquer ({{ selectedCount }})
+      </button>
+      <button (click)="changes = []; message = ''">Annuler</button>
+    </div>
+  </section>
+} @else if (step === 0) {
+  <section>
+    <h2>Trouver de nouvelles collections</h2>
     <p>
-      Transmets ce fichier à DOT avec la consigne « Exécute cette recherche ». DOT choisit les sites
-      à explorer et te retourne une liste au format JSON.
+      La demande de découverte exclut les liens déjà reçus. Tu peux aussi commencer avec les
+      archives d’essai, sans attendre DOT.
     </p>
     <div>
-      <input aria-label="Type de collection" [(ngModel)]="type" /><button
-        class="on"
-        [disabled]="!type.trim()"
-        (click)="download(0)"
-      >
-        ↓ Consigne de recherche
+      <input aria-label="Type de collection" [(ngModel)]="type" />
+      <button [disabled]="!type.trim()" (click)="download('discover')">
+        ↓ Demande de découverte
       </button>
-      <button (click)="suggestions.click()">↑ Importer les suggestions</button>
-      <input
-        hidden
-        #suggestions
-        type="file"
-        accept=".json"
-        (change)="read(suggestions, 'sources')"
-      />
+      @if (samples.length) {
+        <button class="on" (click)="addExamples()">
+          Essayer avec {{ samples.length }} archives
+        </button>
+      }
     </div>
   </section>
   <div class="between">
     <h2>{{ job.selected.length }} sélection(s)</h2>
-    <button class="on" [disabled]="!job.selected.length" (click)="download(1)">
-      ↓ Demande d’analyse pour DOT
+    <button class="on" [disabled]="!job.selected.length" (click)="download('analyse')">
+      ↓ Sélection pour DOT
     </button>
   </div>
   @for (s of lib.sources; track s.url) {
@@ -54,55 +103,84 @@
         <a [href]="s.url" target="_blank" rel="noopener noreferrer">{{ s.title }} ↗</a>
       </h2>
       <p>{{ s.description }}</p>
-      @if (hasResults(s)) {
-        <button (click)="go(1)">Voir les analyses reçues</button>
-      } @else {
-        <div>
-          @if (s.decision !== 'accepted') {
-            <button class="on" (click)="decide(s, 'accepted')">Accepter</button>
+      <div>
+        @if (s.decision === 'accepted') {
+          @if (examples(s).length) {
+            <button class="on" (click)="loadAnalyses(s)">
+              Essayer {{ examples(s).length }}
+              {{ examples(s).length === 1 ? 'analyse' : 'analyses' }}
+            </button>
           }
+          <button (click)="decide(s, 'pending')">Retirer de la sélection</button>
+        } @else {
+          <button class="on" (click)="decide(s, 'accepted')">Accepter</button>
           @if (s.decision !== 'rejected') {
             <button (click)="decide(s, 'rejected')">Écarter</button>
           }
-          @if (s.decision !== 'pending') {
-            <button (click)="decide(s, 'pending')">Décider plus tard</button>
-          }
-        </div>
-      }
+        }
+        @if (hasResults(s)) {
+          <button (click)="go(1, s.url)">Voir ses analyses</button>
+        }
+      </div>
     </article>
   } @empty {
-    <article>Les premières suggestions de DOT apparaîtront ici après import.</article>
+    <article>
+      Importe les propositions de DOT ou essaie les archives ci-dessus pour commencer.
+    </article>
   }
 } @else {
-  @if (step === 1) {
+  <div class="filters">
+    <input
+      type="search"
+      aria-label="Recherche"
+      placeholder="Titre, catégorie, mécanique…"
+      [(ngModel)]="filter"
+    />
+    <select aria-label="Collection" [(ngModel)]="sourceFilter">
+      <option value="">Toutes les collections</option>
+      @for (s of lib.sources; track s.url) {
+        @if (hasResults(s)) {
+          <option [value]="s.url">{{ s.title }}</option>
+        }
+      }
+    </select>
+    @if (step === 1) {
+      <select aria-label="Statut" [(ngModel)]="status">
+        <option value="pending">À réviser</option>
+        <option value="rejected">Écartées</option>
+        <option value="all">Tous les statuts</option>
+      </select>
+    }
+  </div>
+  @if (step === 2) {
     <section>
-      <h2>Recevoir les analyses</h2>
+      <h2>{{ visible.length }} fiche(s) à exporter</h2>
       <p>
-        Transmets la demande d’analyse à DOT. Importe ensuite sa réponse et vérifie chaque fiche.
-        Les fiches écartées restent consultables ici.
+        Les filtres s’appliquent aux trois exports. ChatGPT reçoit uniquement les familles,
+        mécaniques et principes. Le JSON complet inclut aussi les sources et les descriptions.
       </p>
-      <button class="on" (click)="results.click()">↑ Importer les analyses</button
-      ><input hidden #results type="file" accept=".json" (change)="read(results, 'analyses')" />
-    </section>
-  } @else {
-    <section>
-      <h2>Créer avec ChatGPT</h2>
-      <p>
-        Le fichier contient les catégories, mécaniques et principes des {{ approved.length }} fiches
-        validées, avec une consigne de création originale.
-      </p>
-      <button class="on" [disabled]="!approved.length" (click)="download(2)">
-        ↓ Fichier pour ChatGPT
-      </button>
+      <div>
+        <button class="on" [disabled]="!visible.length" (click)="download('create')">
+          ↓ Créer avec ChatGPT
+        </button>
+        <button [disabled]="!visible.length" (click)="download('export')">↓ JSON complet</button>
+      </div>
+      <details>
+        <summary>Reclasser avec DOT</summary>
+        <p>Transmets le fichier à DOT puis importe sa réponse pour comparer les changements.</p>
+        <div>
+          <input
+            aria-label="Critère de reclassement"
+            placeholder="Ex. Fusionner les synonymes"
+            [(ngModel)]="criterion"
+          />
+          <button [disabled]="!visible.length" (click)="download('classify')">
+            ↓ Demande de reclassement
+          </button>
+        </div>
+      </details>
     </section>
   }
-  <input
-    class="wide"
-    type="search"
-    aria-label="Recherche"
-    placeholder="Titre, catégorie, mécanique…"
-    [(ngModel)]="filter"
-  />
   @for (a of visible; track a) {
     <article>
       <small
@@ -119,14 +197,19 @@
         <label>Mécaniques séparées par des virgules<input [(ngModel)]="tags" /></label>
         <label>Description<textarea rows="5" [(ngModel)]="d.description"></textarea></label>
         <label>Principe réutilisable<textarea rows="4" [(ngModel)]="d.principle"></textarea></label>
-        <button (click)="correct(a, d)">Enregistrer pour révision</button>
+        <button (click)="correct(a, d)">Enregistrer</button>
         <button (click)="edit = undefined">Annuler</button>
       } @else {
         <strong>{{ a.category }} · {{ a.mechanics.join(' / ') }}</strong>
         <p>{{ a.description }}</p>
         <b>Principe réutilisable</b>
         <p>{{ a.principle }}</p>
-        <p>Sources et réserves — {{ a.evidence }}</p>
+        @if (a.solutionUrl) {
+          <a [href]="a.solutionUrl" target="_blank" rel="noopener noreferrer"
+            >Vérifier le corrigé ↗</a
+          >
+        }
+        <p>{{ a.solutionUrl ? a.evidence.replace(a.solutionUrl + ' — ', '') : a.evidence }}</p>
         <div>
           @if (a.decision !== 'approved') {
             <button class="on" (click)="review(a, 'approved')">Valider</button>
