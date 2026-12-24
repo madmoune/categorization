@@ -1,0 +1,144 @@
+<small>RECHERCHE AVEC DOT</small>
+<h1>De la découverte à la création</h1>
+<p>Échange de fichiers manuel · Données enregistrées dans ce navigateur uniquement.</p>
+<div class="tabs">
+  <button [class.on]="step === 0" (click)="go(0)">
+    01　Suggestions ({{ lib.sources.length }})
+  </button>
+  <button [class.on]="step === 1" (click)="go(1)">02　À réviser ({{ pending.length }})</button>
+  <button [class.on]="step === 2" (click)="go(2)">03　Bibliothèque ({{ approved.length }})</button>
+</div>
+@if (message) {
+  <p role="status">{{ message }}</p>
+}
+@if (step === 0) {
+  <section>
+    <h2>Demander une sélection à DOT</h2>
+    <p>
+      Transmets ce fichier à DOT avec la consigne « Exécute cette recherche ». DOT choisit les sites
+      à explorer et te retourne une liste au format JSON.
+    </p>
+    <div>
+      <input aria-label="Type de collection" [(ngModel)]="type" /><button
+        class="on"
+        [disabled]="!type.trim()"
+        (click)="download(0)"
+      >
+        ↓ Consigne de recherche
+      </button>
+      <button (click)="suggestions.click()">↑ Importer les suggestions</button>
+      <input
+        hidden
+        #suggestions
+        type="file"
+        accept=".json"
+        (change)="read(suggestions, 'sources')"
+      />
+    </div>
+  </section>
+  <div class="between">
+    <h2>{{ job.selected.length }} sélection(s)</h2>
+    <button class="on" [disabled]="!job.selected.length" (click)="download(1)">
+      ↓ Demande d’analyse pour DOT
+    </button>
+  </div>
+  @for (s of lib.sources; track s.url) {
+    <article>
+      <small
+        >{{ s.type }} ·
+        {{
+          s.decision === 'accepted' ? 'Accepté' : s.decision === 'rejected' ? 'Écarté' : 'À choisir'
+        }}</small
+      >
+      <h2>
+        <a [href]="s.url" target="_blank" rel="noopener noreferrer">{{ s.title }} ↗</a>
+      </h2>
+      <p>{{ s.description }}</p>
+      @if (hasResults(s)) {
+        <button (click)="go(1)">Voir les analyses reçues</button>
+      } @else {
+        <div>
+          @if (s.decision !== 'accepted') {
+            <button class="on" (click)="decide(s, 'accepted')">Accepter</button>
+          }
+          @if (s.decision !== 'rejected') {
+            <button (click)="decide(s, 'rejected')">Écarter</button>
+          }
+          @if (s.decision !== 'pending') {
+            <button (click)="decide(s, 'pending')">Décider plus tard</button>
+          }
+        </div>
+      }
+    </article>
+  } @empty {
+    <article>Les premières suggestions de DOT apparaîtront ici après import.</article>
+  }
+} @else {
+  @if (step === 1) {
+    <section>
+      <h2>Recevoir les analyses</h2>
+      <p>
+        Transmets la demande d’analyse à DOT. Importe ensuite sa réponse et vérifie chaque fiche.
+        Les fiches écartées restent consultables ici.
+      </p>
+      <button class="on" (click)="results.click()">↑ Importer les analyses</button
+      ><input hidden #results type="file" accept=".json" (change)="read(results, 'analyses')" />
+    </section>
+  } @else {
+    <section>
+      <h2>Créer avec ChatGPT</h2>
+      <p>
+        Le fichier contient les catégories, mécaniques et principes des {{ approved.length }} fiches
+        validées, avec une consigne de création originale.
+      </p>
+      <button class="on" [disabled]="!approved.length" (click)="download(2)">
+        ↓ Fichier pour ChatGPT
+      </button>
+    </section>
+  }
+  <input
+    class="wide"
+    type="search"
+    aria-label="Recherche"
+    placeholder="Titre, catégorie, mécanique…"
+    [(ngModel)]="filter"
+  />
+  @for (a of visible; track a) {
+    <article>
+      <small
+        >{{ name(a.sourceUrl) }} ·
+        {{
+          a.decision === 'pending' ? 'À réviser' : a.decision === 'approved' ? 'Validée' : 'Écartée'
+        }}</small
+      >
+      <h2>
+        <a [href]="a.url" target="_blank" rel="noopener noreferrer">{{ a.title }} ↗</a>
+      </h2>
+      @if (edit === a && draft; as d) {
+        <label>Catégorie<input [(ngModel)]="d.category" /></label>
+        <label>Mécaniques séparées par des virgules<input [(ngModel)]="tags" /></label>
+        <label>Description<textarea rows="5" [(ngModel)]="d.description"></textarea></label>
+        <label>Principe réutilisable<textarea rows="4" [(ngModel)]="d.principle"></textarea></label>
+        <button (click)="correct(a, d)">Enregistrer pour révision</button>
+        <button (click)="edit = undefined">Annuler</button>
+      } @else {
+        <strong>{{ a.category }} · {{ a.mechanics.join(' / ') }}</strong>
+        <p>{{ a.description }}</p>
+        <b>Principe réutilisable</b>
+        <p>{{ a.principle }}</p>
+        <p>Sources et réserves — {{ a.evidence }}</p>
+        <div>
+          @if (a.decision !== 'approved') {
+            <button class="on" (click)="review(a, 'approved')">Valider</button>
+          }
+          <button (click)="start(a)">Modifier</button>
+          @if (a.decision !== 'rejected') {
+            <button (click)="review(a, 'rejected')">Écarter</button>
+          }
+        </div>
+      }
+    </article>
+  } @empty {
+    <article>Aucune fiche à afficher.</article>
+  }
+}

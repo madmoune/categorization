@@ -1,9 +1,257 @@
 <div class="app-shell">
-  <aside class="sidebar"><div class="brand"><span class="brand-mark">C</span><span>Categorization</span></div><nav><button [class.active]="activeView() === 'overview'" (click)="setView('overview')"><span>⌂</span> Vue d’ensemble</button><button [class.active]="activeView() === 'catalog'" (click)="setView('catalog')"><span>▦</span> Mon inventaire <small>{{ items().length }}</small></button><button [class.active]="activeView() === 'import'" (click)="setView('import')"><span>↥</span> Import / export</button></nav><div class="sidebar-bottom"><div class="tip"><span class="tip-icon">✦</span><div><strong>Le bon format</strong><p>Importe un JSON enrichi par ChatGPT pour garder tes données structurées.</p></div></div><button class="profile" (click)="firebase.user() ? firebase.signOut() : signIn()"><span class="avatar">{{ firebase.user()?.displayName?.charAt(0) || 'L' }}</span><span><strong>{{ firebase.user()?.displayName || 'Connexion Google' }}</strong><small>{{ firebase.user() ? 'Connecté' : 'Mode démo — cliquer pour se connecter' }}</small></span><span class="dots">•••</span></button></div></aside>
-  <main class="main"><header class="topbar"><div class="breadcrumb">Workspace <span>/</span> {{ activeView() === 'catalog' ? 'Inventaire' : activeView() === 'import' ? 'Import / export' : 'Vue d’ensemble' }}</div><div class="top-actions"><button class="icon-button">♢</button><button class="avatar small" (click)="showProfile.set(!showProfile())">L</button></div></header>
-    <section class="content" *ngIf="activeView() === 'overview'"><div class="hero"><div><p class="eyebrow">MARDI 24 JUIN 2025</p><h1>Bonjour, bienvenue dans<br><em>ton espace de connaissance.</em></h1><p class="lead">Capture, organise et fais évoluer tes idées avec méthode.</p></div><div class="hero-orbit"><span>✦</span><span>◌</span><span>✧</span></div></div><div class="stats"><div class="stat-card"><span class="stat-label">ÉLÉMENTS INVENTORIÉS</span><strong>{{ items().length }}</strong><span class="stat-note positive">↗ Ton espace grandit</span></div><div class="stat-card"><span class="stat-label">CLASSÉS</span><strong>{{ classifiedCount() }}</strong><span class="stat-note">sur {{ items().length }} éléments</span></div><div class="stat-card"><span class="stat-label">À TRAITER</span><strong>{{ pendingCount() }}</strong><span class="stat-note warm">Priorité cette semaine</span></div></div><div class="section-heading"><div><p class="eyebrow">ACTIVITÉ RÉCENTE</p><h2>Ton inventaire</h2></div><button class="text-button" (click)="setView('catalog')">Voir tout <span>→</span></button></div><div class="item-grid"><article class="item-card" *ngFor="let item of items().slice(0, 3)"><div class="item-top"><span class="type-badge">{{ item.type }}</span><span class="item-date">{{ item.updatedAt }}</span></div><h3>{{ item.title }}</h3><p>{{ item.summary }}</p><div class="item-footer"><div class="tags"><span *ngFor="let tag of item.tags.slice(0, 2)">#{{ tag }}</span></div><span class="status" [class.done]="item.status === 'Classé'">{{ item.status }}</span></div></article><button class="add-card" (click)="showNewItem.set(true)"><span>＋</span><strong>Ajouter un élément</strong><small>Note, énigme, document…</small></button></div></section>
-    <section class="content" *ngIf="activeView() === 'catalog'"><div class="page-heading"><div><p class="eyebrow">BASE DE CONNAISSANCE</p><h1>Mon inventaire</h1><p class="lead">Tout ce que tu veux retenir, classer et revisiter.</p></div><button class="primary-button" (click)="showNewItem.set(true)">＋ Nouvel élément</button></div><div class="toolbar"><div class="search"><span>⌕</span><input [value]="query()" (input)="query.set($any($event.target).value)" placeholder="Rechercher dans l’inventaire…"></div><button class="filter">☷ Filtrer</button><button class="filter">↕ Trier</button></div><div class="catalog-list"><article class="catalog-row" *ngFor="let item of filteredItems()"><div class="row-symbol">{{ item.type === 'Énigme' ? '✦' : '▤' }}</div><div class="row-main"><div class="row-title"><h3>{{ item.title }}</h3><span class="type-badge">{{ item.type }}</span></div><p>{{ item.summary }}</p><div class="tags"><span *ngFor="let tag of item.tags">#{{ tag }}</span></div></div><div class="row-meta"><span class="category">{{ item.category }}</span><span class="status" [class.done]="item.status === 'Classé'">{{ item.status }}</span><small>{{ item.updatedAt }}</small></div></article><div class="empty" *ngIf="!filteredItems().length">Aucun élément ne correspond à ta recherche.</div></div></section>
-    <section class="content import-page" *ngIf="activeView() === 'import'"><div class="page-heading"><div><p class="eyebrow">WORKFLOW IA</p><h1>Import / export</h1><p class="lead">Fais analyser tes données où tu veux, puis rapporte le résultat ici.</p></div></div><div class="workflow"><div class="workflow-card"><span class="step">01</span><h2>Exporte ton inventaire</h2><p>Récupère un JSON ou une synthèse Markdown de tes éléments actuels.</p><div class="button-row"><button class="primary-button" (click)="exportJson()">↓ Exporter JSON</button><button class="secondary-button" (click)="exportMarkdown()">↓ Exporter Markdown</button></div></div><div class="workflow-arrow">→</div><div class="workflow-card accent"><span class="step">02</span><h2>Fais enrichir par l’IA</h2><p>Dans ChatGPT, demande à l’IA d’extraire les champs et de respecter le format JSON.</p><div class="prompt">« Classe ces éléments et retourne uniquement un JSON compatible Categorization. »</div></div><div class="workflow-arrow">→</div><div class="workflow-card"><span class="step">03</span><h2>Réimporte le résultat</h2><p>Les éléments enrichis rejoignent ton inventaire et peuvent être réorganisés à tout moment.</p><label class="upload-button">↑ Importer un JSON<input type="file" accept="application/json,.json" (change)="importJson($event)"></label></div></div><div class="format-note"><strong>Format attendu</strong><code>&#123; "items": [&#123; "title": "…", "category": "…", "summary": "…", "tags": ["…"] &#125;] &#125;</code></div></section>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">C</span><span>Categorization</span></div>
+    <nav>
+      <button [class.active]="activeView() === 'research'" (click)="setView('research')">
+        <span>✦</span> Recherche DOT</button
+      ><button [class.active]="activeView() === 'overview'" (click)="setView('overview')">
+        <span>⌂</span> Vue d’ensemble</button
+      ><button [class.active]="activeView() === 'catalog'" (click)="setView('catalog')">
+        <span>▦</span> Mon inventaire <small>{{ items().length }}</small></button
+      ><button [class.active]="activeView() === 'import'" (click)="setView('import')">
+        <span>↥</span> Import / export
+      </button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="tip">
+        <span class="tip-icon">✦</span>
+        <div>
+          <strong>Échanges avec DOT</strong>
+          <p>Utilise Recherche DOT pour importer les suggestions et les analyses.</p>
+        </div>
+      </div>
+      <button class="profile" (click)="firebase.user() ? firebase.signOut() : signIn()">
+        <span class="avatar">{{ firebase.user()?.displayName?.charAt(0) || 'L' }}</span
+        ><span
+          ><strong>{{ firebase.user()?.displayName || 'Connexion Google' }}</strong
+          ><small>{{
+            firebase.user() ? 'Connecté' : 'Mode démo — cliquer pour se connecter'
+          }}</small></span
+        ><span class="dots">•••</span>
+      </button>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="breadcrumb">
+        Mon espace <span>/</span>
+        {{
+          activeView() === 'research'
+            ? 'Recherche DOT'
+            : activeView() === 'catalog'
+              ? 'Inventaire'
+              : activeView() === 'import'
+                ? 'Import / export'
+                : 'Vue d’ensemble'
+        }}
+      </div>
+      <div class="top-actions">
+        <button class="icon-button">♢</button
+        ><button class="avatar small" (click)="showProfile.set(!showProfile())">L</button>
+      </div>
+    </header>
+    @if (activeView() === 'research') {
+      <app-research />
+    }
+    <section class="content" *ngIf="activeView() === 'overview'">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">INVENTAIRE DÉMO</p>
+          <h1>Bonjour, bienvenue dans<br /><em>ton espace de connaissance.</em></h1>
+          <p class="lead">Capture, organise et fais évoluer tes idées avec méthode.</p>
+        </div>
+        <div class="hero-orbit"><span>✦</span><span>◌</span><span>✧</span></div>
+      </div>
+      <div class="stats">
+        <div class="stat-card">
+          <span class="stat-label">ÉLÉMENTS INVENTORIÉS</span><strong>{{ items().length }}</strong
+          ><span class="stat-note positive">↗ Ton espace grandit</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">CLASSÉS</span><strong>{{ classifiedCount() }}</strong
+          ><span class="stat-note">sur {{ items().length }} éléments</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">À TRAITER</span><strong>{{ pendingCount() }}</strong
+          ><span class="stat-note warm">Priorité cette semaine</span>
+        </div>
+      </div>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ACTIVITÉ RÉCENTE</p>
+          <h2>Ton inventaire</h2>
+        </div>
+        <button class="text-button" (click)="setView('catalog')">Voir tout <span>→</span></button>
+      </div>
+      <div class="item-grid">
+        <article class="item-card" *ngFor="let item of items().slice(0, 3)">
+          <div class="item-top">
+            <span class="type-badge">{{ item.type }}</span
+            ><span class="item-date">{{ item.updatedAt }}</span>
+          </div>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.summary }}</p>
+          <div class="item-footer">
+            <div class="tags">
+              <span *ngFor="let tag of item.tags.slice(0, 2)">#{{ tag }}</span>
+            </div>
+            <span class="status" [class.done]="item.status === 'Classé'">{{ item.status }}</span>
+          </div>
+        </article>
+        <button class="add-card" (click)="showNewItem.set(true)">
+          <span>＋</span><strong>Ajouter un élément</strong><small>Note, énigme, document…</small>
+        </button>
+      </div>
+    </section>
+    <section class="content" *ngIf="activeView() === 'catalog'">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">BASE DE CONNAISSANCE</p>
+          <h1>Mon inventaire</h1>
+          <p class="lead">Tout ce que tu veux retenir, classer et revisiter.</p>
+        </div>
+        <button class="primary-button" (click)="showNewItem.set(true)">＋ Nouvel élément</button>
+      </div>
+      <div class="toolbar">
+        <div class="search">
+          <span>⌕</span
+          ><input
+            [value]="query()"
+            (input)="query.set($any($event.target).value)"
+            placeholder="Rechercher dans l’inventaire…"
+          />
+        </div>
+        <button class="filter">☷ Filtrer</button><button class="filter">↕ Trier</button>
+      </div>
+      <div class="catalog-list">
+        <article class="catalog-row" *ngFor="let item of filteredItems()">
+          <div class="row-symbol">{{ item.type === 'Énigme' ? '✦' : '▤' }}</div>
+          <div class="row-main">
+            <div class="row-title">
+              <h3>{{ item.title }}</h3>
+              <span class="type-badge">{{ item.type }}</span>
+            </div>
+            <p>{{ item.summary }}</p>
+            <div class="tags">
+              <span *ngFor="let tag of item.tags">#{{ tag }}</span>
+            </div>
+          </div>
+          <div class="row-meta">
+            <span class="category">{{ item.category }}</span
+            ><span class="status" [class.done]="item.status === 'Classé'">{{ item.status }}</span
+            ><small>{{ item.updatedAt }}</small>
+          </div>
+        </article>
+        <div class="empty" *ngIf="!filteredItems().length">
+          Aucun élément ne correspond à ta recherche.
+        </div>
+      </div>
+    </section>
+    <section class="content import-page" *ngIf="activeView() === 'import'">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">WORKFLOW IA</p>
+          <h1>Import / export</h1>
+          <p class="lead">Fais analyser tes données où tu veux, puis rapporte le résultat ici.</p>
+        </div>
+      </div>
+      <div class="workflow">
+        <div class="workflow-card">
+          <span class="step">01</span>
+          <h2>Exporte ton inventaire</h2>
+          <p>Récupère un JSON ou une synthèse Markdown de tes éléments actuels.</p>
+          <div class="button-row">
+            <button class="primary-button" (click)="exportJson()">↓ Exporter JSON</button
+            ><button class="secondary-button" (click)="exportMarkdown()">
+              ↓ Exporter Markdown
+            </button>
+          </div>
+        </div>
+        <div class="workflow-arrow">→</div>
+        <div class="workflow-card accent">
+          <span class="step">02</span>
+          <h2>Fais enrichir par l’IA</h2>
+          <p>Dans ChatGPT, demande à l’IA d’extraire les champs et de respecter le format JSON.</p>
+          <div class="prompt">
+            « Classe ces éléments et retourne uniquement un JSON compatible Categorization. »
+          </div>
+        </div>
+        <div class="workflow-arrow">→</div>
+        <div class="workflow-card">
+          <span class="step">03</span>
+          <h2>Réimporte le résultat</h2>
+          <p>
+            Les éléments enrichis rejoignent ton inventaire et peuvent être réorganisés à tout
+            moment.
+          </p>
+          <label class="upload-button"
+            >↑ Importer un JSON<input
+              type="file"
+              accept="application/json,.json"
+              (change)="importJson($event)"
+          /></label>
+        </div>
+      </div>
+      <div class="format-note">
+        <strong>Format attendu</strong
+        ><code
+          >&#123; "items": [&#123; "title": "…", "category": "…", "summary": "…", "tags": ["…"]
+          &#125;] &#125;</code
+        >
+      </div>
+    </section>
   </main>
-  <div class="modal-backdrop" *ngIf="showNewItem()" (click)="showNewItem.set(false)"><div class="modal" (click)="$event.stopPropagation()"><div class="modal-header"><div><p class="eyebrow">NOUVELLE FICHE</p><h2>Ajouter un élément</h2></div><button class="close" (click)="showNewItem.set(false)">×</button></div><label>Titre<input [value]="newItem().title" (input)="updateDraft('title', $any($event.target).value)" placeholder="Ex. Le phare et les signaux"></label><div class="form-row"><label>Type<select [value]="newItem().type" (change)="updateDraft('type', $any($event.target).value)"><option>Énigme</option><option>Document</option><option>Note</option><option>Référence</option></select></label><label>Catégorie<input [value]="newItem().category" (input)="updateDraft('category', $any($event.target).value)"></label></div><label>Résumé ou notes<textarea [value]="newItem().summary" (input)="updateDraft('summary', $any($event.target).value)" rows="4" placeholder="Ce que tu sais déjà…"></textarea></label><label>Tags <small>(séparés par des virgules)</small><input [value]="newItem().tags" (input)="updateDraft('tags', $any($event.target).value)" placeholder="logique, archive, à vérifier"></label><div class="modal-actions"><button class="secondary-button" (click)="showNewItem.set(false)">Annuler</button><button class="primary-button" (click)="addItem()">Ajouter à l’inventaire</button></div></div></div><div class="toast" *ngIf="toast()">{{ toast() }}</div>
+  <div class="modal-backdrop" *ngIf="showNewItem()" (click)="showNewItem.set(false)">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">NOUVELLE FICHE</p>
+          <h2>Ajouter un élément</h2>
+        </div>
+        <button class="close" (click)="showNewItem.set(false)">×</button>
+      </div>
+      <label
+        >Titre<input
+          [value]="newItem().title"
+          (input)="updateDraft('title', $any($event.target).value)"
+          placeholder="Ex. Le phare et les signaux"
+      /></label>
+      <div class="form-row">
+        <label
+          >Type<select
+            [value]="newItem().type"
+            (change)="updateDraft('type', $any($event.target).value)"
+          >
+            <option>Énigme</option>
+            <option>Document</option>
+            <option>Note</option>
+            <option>Référence</option>
+          </select></label
+        ><label
+          >Catégorie<input
+            [value]="newItem().category"
+            (input)="updateDraft('category', $any($event.target).value)"
+        /></label>
+      </div>
+      <label
+        >Résumé ou notes<textarea
+          [value]="newItem().summary"
+          (input)="updateDraft('summary', $any($event.target).value)"
+          rows="4"
+          placeholder="Ce que tu sais déjà…"
+        ></textarea></label
+      ><label
+        >Tags <small>(séparés par des virgules)</small
+        ><input
+          [value]="newItem().tags"
+          (input)="updateDraft('tags', $any($event.target).value)"
+          placeholder="logique, archive, à vérifier"
+      /></label>
+      <div class="modal-actions">
+        <button class="secondary-button" (click)="showNewItem.set(false)">Annuler</button
+        ><button class="primary-button" (click)="addItem()">Ajouter à l’inventaire</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" *ngIf="toast()">{{ toast() }}</div>
 </div>

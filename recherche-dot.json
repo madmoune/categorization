@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "task": "Trouve toi-même 10 nouvelles collections de ce type sur le web. Pour les puzzle hunts, privilégie les éditions terminées avec archives et solutions publiques. Vérifie les liens officiels, décris en français leur intérêt sans spoiler. Ne fais aucune analyse individuelle. Évite les URL déjà vues. Renvoie un fichier JSON conforme au modèle response uniquement.",
+  "type": "Puzzle hunt",
+  "seen": [],
+  "response": {
+    "version": 1,
+    "sources": [
+      {
+        "type": "Puzzle hunt",
+        "title": "Nom et édition",
+        "url": "URL officielle",
+        "description": "Présentation et disponibilité des solutions"
+      }
+    ]
+  }
+}
